@@ -1,5 +1,4 @@
-
-# Node modules
+# Dependencies
 node_modules/
 
 # Don't include archive files
