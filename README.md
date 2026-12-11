@@ -4,12 +4,15 @@ This repository is a [chezmoi](https://www.chezmoi.io/) source directory for Bas
 
 ## Managed files
 
+- `AppData/Roaming/terraform.rc.tmpl` -> `%APPDATA%\terraform.rc` (Terraform on Windows)
+- `dot_agents/dot_skill-lock.json` -> `~/.agents/.skill-lock.json`
+- `dot_bash_profile` -> `~/.bash_profile`
 - `dot_bashrc` -> `~/.bashrc`
 - `dot_config/npm/npmrc` -> `~/.config/npm/npmrc`
 - `dot_config/powershell/profile.ps1` -> `~/.config/powershell/profile.ps1` (PowerShell on Unix-like systems)
 - `dot_env` -> `~/.env`
 - `dot_shell_prompt` -> `~/.shell_prompt`
-- `dot_terraformrc` -> `~/.terraformrc`
+- `dot_terraformrc.tmpl` -> `~/.terraformrc` (Terraform on Unix-like systems)
 - `dot_zshrc` -> `~/.zshrc`
 
 On Windows, `run_after_powershell-profile.ps1.tmpl` copies the PowerShell profile
@@ -19,7 +22,8 @@ file at that path is overwritten on apply. An existing all-hosts profile still
 runs first and is not removed.
 
 Bash and Zsh also source additional shell files in the home directory matching
-`~/.env*[-_]*`. PowerShell does not source these shell-specific files.
+`~/.env*[-_]*` (ignoring editor backup and swap files). PowerShell does not
+source these shell-specific files.
 
 ## XDG directory structure
 

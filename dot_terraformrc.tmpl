@@ -1,7 +1,7 @@
 # Managed by chezmoi
 
 # Directory to cache Terraform plugins
-plugin_cache_dir = "$XDG_CACHE_HOME/terraform/plugin-cache"
+plugin_cache_dir = "{{ .chezmoi.homeDir | replace "\\" "/" }}/.cache/terraform/plugin-cache"
 
 # Disable upgrade and security checks
 disable_checkpoint = true

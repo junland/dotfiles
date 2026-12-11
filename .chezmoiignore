@@ -4,3 +4,8 @@ LICENSE
 .gitignore
 .gitattributes
 tests/
+{{ if eq .chezmoi.os "windows" -}}
+.terraformrc
+{{ else -}}
+AppData/
+{{ end -}}

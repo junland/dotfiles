@@ -1,5 +1,10 @@
 # Managed by chezmoi
 
+# Eval for Linux Homebrew before user PATH and compinit so FPATH and PATH priority work
+if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+fi
+
 # If the .shell_prompt file exists, source it
 if [ -f "$HOME/.shell_prompt" ]; then
     source "$HOME/.shell_prompt"
@@ -17,6 +22,7 @@ fi
 
 # Source all environment variable files matching the pattern .env*[-_]* in the home directory
 for file in "$HOME"/.env*[-_]*(N); do
+    case "$file" in *~|*.bak|*.orig|*.swp|*.swo|*.tmp) continue ;; esac
     [[ -f "$file" ]] && source "$file"
 done
 
@@ -52,16 +58,11 @@ zstyle ':completion:*' list-colors ''
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
-# Eval for Linux Homebrew
-if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-fi
-
 # Setup program completion
-command -v aws_completer > /dev/null 2>&1 && complete -C aws_completer aws
-command -v fly > /dev/null 2>&1 && source <(fly completion --shell zsh)
-command -v gh > /dev/null 2>&1 && source <(gh completion -s zsh)
-command -v glab > /dev/null 2>&1 && source <(glab completion -s zsh)
-command -v helm > /dev/null 2>&1 && source <(helm completion zsh)
-command -v kubectl > /dev/null 2>&1 && source <(kubectl completion zsh)
-command -v uv > /dev/null 2>&1 && source <(uv generate-shell-completion zsh)
+if command -v aws_completer > /dev/null 2>&1; then complete -C aws_completer aws; fi
+if command -v fly > /dev/null 2>&1; then source <(fly completion --shell zsh); fi
+if command -v gh > /dev/null 2>&1; then source <(gh completion -s zsh); fi
+if command -v glab > /dev/null 2>&1; then source <(glab completion -s zsh); fi
+if command -v helm > /dev/null 2>&1; then source <(helm completion zsh); fi
+if command -v kubectl > /dev/null 2>&1; then source <(kubectl completion zsh); fi
+if command -v uv > /dev/null 2>&1; then source <(uv generate-shell-completion zsh); fi
