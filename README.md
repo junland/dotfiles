@@ -4,15 +4,14 @@ This repository is a [chezmoi](https://www.chezmoi.io/) source directory for Bas
 
 ## Managed files
 
-- `AppData/Roaming/terraform.rc.tmpl` -> `%APPDATA%\terraform.rc` (Terraform on Windows)
 - `dot_agents/dot_skill-lock.json` -> `~/.agents/.skill-lock.json`
 - `dot_bash_profile` -> `~/.bash_profile`
 - `dot_bashrc` -> `~/.bashrc`
 - `dot_config/npm/npmrc` -> `~/.config/npm/npmrc`
-- `dot_config/powershell/profile.ps1` -> `~/.config/powershell/profile.ps1` (PowerShell on Unix-like systems)
+- `dot_config/powershell/profile.ps1` -> `~/.config/powershell/profile.ps1` (PowerShell on Unix-like or Windows systems)
 - `dot_env` -> `~/.env`
 - `dot_shell_prompt` -> `~/.shell_prompt`
-- `dot_terraformrc.tmpl` -> `~/.terraformrc` (Terraform on Unix-like systems)
+- `dot_terraformrc.tmpl` -> `~/.terraformrc` (Terraform on Unix-like or Windows systems)
 - `dot_zshrc` -> `~/.zshrc`
 
 On Windows, `run_after_powershell-profile.ps1.tmpl` copies the PowerShell profile
