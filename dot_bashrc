@@ -10,16 +10,6 @@ if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 fi
 
-# If the .shell_prompt file exists, source it
-if [ -f "$HOME/.shell_prompt" ]; then
-    source "$HOME/.shell_prompt"
-fi
-
-# Add local bin to PATH if it exists
-if [ -d "$HOME/.local/bin" ]; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
-
 # Source the user-specific environment variables from the .env file
 if [ -f "$HOME/.env" ]; then
     source "$HOME/.env"
@@ -31,16 +21,34 @@ for file in "$HOME"/.env*[-_]*; do
     [[ -f "$file" ]] && source "$file"
 done
 
+# Skip interactive setup in non-interactive shells
+case $- in *i*) ;; *) return ;; esac
+
+# If the .shell_prompt file exists, source it
+if [ -f "$HOME/.shell_prompt" ]; then
+    source "$HOME/.shell_prompt"
+fi
+
 # Keep 3000 lines of history within the shell and save it to ~/.bash_history:
 HISTSIZE=3000
 HISTFILESIZE=3000
 HISTFILE="$HOME/.bash_history"
 
-# Setup program completion
+# Setup program completion (cached under XDG_CACHE_HOME, refreshed when binary updates)
+_source_completion() {
+    local name="$1" bin cache="${XDG_CACHE_HOME:-$HOME/.cache}/completions/$1.bash"
+    bin=$(type -P "$name") || return 0
+    shift
+    if [ ! -s "$cache" ] || [ "$bin" -nt "$cache" ]; then
+        mkdir -p "${cache%/*}" && "$bin" "$@" > "$cache" || { rm -f "$cache"; return 0; }
+    fi
+    source "$cache"
+}
 if command -v aws_completer > /dev/null 2>&1; then complete -C aws_completer aws; fi
-if command -v fly > /dev/null 2>&1; then source <(fly completion --shell bash); fi
-if command -v gh > /dev/null 2>&1; then source <(gh completion -s bash); fi
-if command -v glab > /dev/null 2>&1; then source <(glab completion -s bash); fi
-if command -v helm > /dev/null 2>&1; then source <(helm completion bash); fi
-if command -v kubectl > /dev/null 2>&1; then source <(kubectl completion bash); fi
-if command -v uv > /dev/null 2>&1; then source <(uv generate-shell-completion bash); fi
+_source_completion fly completion --shell bash
+_source_completion gh completion -s bash
+_source_completion glab completion -s bash
+_source_completion helm completion bash
+_source_completion kubectl completion bash
+_source_completion uv generate-shell-completion bash
+unset -f _source_completion

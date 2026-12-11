@@ -1,13 +1,24 @@
 # Managed by chezmoi
 
+_prepend_path() {
+    case ":$PATH:" in *":$1:"*) ;; *) PATH="$1:$PATH" ;; esac
+}
+
+# Local binaries
+if [ -d "$HOME/.local/bin" ]; then
+    _prepend_path "$HOME/.local/bin"
+fi
+
 # Go environment
 export GOPATH="$HOME/.local/share/go"
-export PATH="$GOPATH/bin:$PATH"
+_prepend_path "$GOPATH/bin"
 
 # Rust and Cargo environment
 export CARGO_HOME="$HOME/.local/share/cargo"
 export RUSTUP_HOME="$HOME/.local/share/rustup"
-export PATH="$CARGO_HOME/bin:$PATH"
+_prepend_path "$CARGO_HOME/bin"
+export PATH
+unset -f _prepend_path
 
 # XDG configuration directories
 export XDG_CONFIG_HOME="$HOME/.config"

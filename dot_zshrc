@@ -1,18 +1,10 @@
 # Managed by chezmoi
 
+typeset -U path PATH fpath FPATH
+
 # Eval for Linux Homebrew before user PATH and compinit so FPATH and PATH priority work
 if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-fi
-
-# If the .shell_prompt file exists, source it
-if [ -f "$HOME/.shell_prompt" ]; then
-    source "$HOME/.shell_prompt"
-fi
-
-# Add local bin to PATH if it exists
-if [ -d "$HOME/.local/bin" ]; then
-    PATH="$HOME/.local/bin:$PATH"
 fi
 
 # Source the user-specific environment variables from the .env file
@@ -25,6 +17,11 @@ for file in "$HOME"/.env*[-_]*(N); do
     case "$file" in *~|*.bak|*.orig|*.swp|*.swo|*.tmp) continue ;; esac
     [[ -f "$file" ]] && source "$file"
 done
+
+# If the .shell_prompt file exists, source it
+if [ -f "$HOME/.shell_prompt" ]; then
+    source "$HOME/.shell_prompt"
+fi
 
 # Keep 3000 lines of history within the shell and save it to ~/.zsh_history:
 HISTSIZE=3000
@@ -45,7 +42,6 @@ zstyle ':completion:*' group-name ''
 zstyle ':completion:*' menu select=2
 zstyle ':completion:*' list-prompt %SAt %p: Hit TAB for more, or the character to insert%s
 zstyle ':completion:*' matcher-list '' 'm:{a-z}={A-Z}' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=* l:|=*'
-zstyle ':completion:*' menu select=long
 zstyle ':completion:*' select-prompt %SScrolling active: current selection at %p%s
 zstyle ':completion:*' use-compctl false
 zstyle ':completion:*' verbose true
@@ -58,11 +54,21 @@ zstyle ':completion:*' list-colors ''
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
-# Setup program completion
+# Setup program completion (cached under XDG_CACHE_HOME, refreshed when binary updates)
+_source_completion() {
+    local name="$1" bin cache="${XDG_CACHE_HOME:-$HOME/.cache}/completions/$1.zsh"
+    bin=$(whence -p "$name") || return 0
+    shift
+    if [ ! -s "$cache" ] || [ "$bin" -nt "$cache" ]; then
+        mkdir -p "${cache%/*}" && "$bin" "$@" > "$cache" || { rm -f "$cache"; return 0; }
+    fi
+    source "$cache"
+}
 if command -v aws_completer > /dev/null 2>&1; then complete -C aws_completer aws; fi
-if command -v fly > /dev/null 2>&1; then source <(fly completion --shell zsh); fi
-if command -v gh > /dev/null 2>&1; then source <(gh completion -s zsh); fi
-if command -v glab > /dev/null 2>&1; then source <(glab completion -s zsh); fi
-if command -v helm > /dev/null 2>&1; then source <(helm completion zsh); fi
-if command -v kubectl > /dev/null 2>&1; then source <(kubectl completion zsh); fi
-if command -v uv > /dev/null 2>&1; then source <(uv generate-shell-completion zsh); fi
+_source_completion fly completion --shell zsh
+_source_completion gh completion -s zsh
+_source_completion glab completion -s zsh
+_source_completion helm completion zsh
+_source_completion kubectl completion zsh
+_source_completion uv generate-shell-completion zsh
+unset -f _source_completion

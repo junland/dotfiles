@@ -14,11 +14,12 @@ This repository is a [chezmoi](https://www.chezmoi.io/) source directory for Bas
 - `dot_terraformrc.tmpl` -> `~/.terraformrc` (Terraform on Unix-like or Windows systems)
 - `dot_zshrc` -> `~/.zshrc`
 
-On Windows, `run_after_powershell-profile.ps1.tmpl` copies the PowerShell profile
-to the current user's console-host profile (`$PROFILE.CurrentUserCurrentHost`),
-using PowerShell 7 if available or Windows PowerShell otherwise. The existing
-file at that path is overwritten on apply. An existing all-hosts profile still
-runs first and is not removed.
+On Windows, `run_onchange_after_powershell-profile.ps1.tmpl` copies the
+PowerShell profile to the current user's console-host profile
+(`$PROFILE.CurrentUserCurrentHost`) whenever `profile.ps1` changes, using
+PowerShell 7 if available or Windows PowerShell otherwise. The existing file at
+that path is overwritten on change. An existing all-hosts profile still runs
+first and is not removed.
 
 Bash and Zsh also source additional shell files in the home directory matching
 `~/.env*[-_]*` (ignoring editor backup and swap files). PowerShell does not

@@ -32,7 +32,12 @@ $env:HOMEBREW_NO_ENV_HINTS = '1'
 
 # Executable paths
 $pathSeparator = [System.IO.Path]::PathSeparator
-if (Test-Path -LiteralPath "$HOME/.local/bin" -PathType Container) {
-    $env:PATH = "$HOME/.local/bin$pathSeparator$env:PATH"
+$pathEntries = @($env:PATH -split [regex]::Escape($pathSeparator) | Where-Object { $_ })
+$newPaths = @(
+    "$env:CARGO_HOME/bin"
+    "$env:GOPATH/bin"
+    if (Test-Path -LiteralPath "$HOME/.local/bin" -PathType Container) { "$HOME/.local/bin" }
+) | Where-Object { $_ -notin $pathEntries }
+if ($newPaths) {
+    $env:PATH = (@($newPaths) + $pathEntries) -join $pathSeparator
 }
-$env:PATH = "$env:CARGO_HOME/bin$pathSeparator$env:GOPATH/bin$pathSeparator$env:PATH"

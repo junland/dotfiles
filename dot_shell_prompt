@@ -22,7 +22,7 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 # Bash Configuration
 # ------------------------------------------------------------------------------
 if [ -n "$BASH_VERSION" ]; then
-    # Terminal ANSI Colors (wrapped in \[ \] for Bash prompt tracking)
+    # Terminal ANSI Colors (wrapped in \[ \] for Bash prompt tracking) and window title
     if [ -t 1 ]; then
         C_GREEN='\[\e[0;32m\]'
         C_BLUE='\[\e[1;34m\]'
@@ -30,6 +30,7 @@ if [ -n "$BASH_VERSION" ]; then
         C_RED='\[\e[1;31m\]'
         C_BOLD='\[\e[1m\]'
         C_RESET='\[\e[0m\]'
+        PROMPT_COMMAND='printf "\033]0;%s: %s\007" "${USER:-}" "$PWD"'
     else
         C_GREEN='' C_BLUE='' C_CYAN='' C_RED='' C_BOLD='' C_RESET=''
     fi
@@ -37,14 +38,11 @@ if [ -n "$BASH_VERSION" ]; then
     # Root / User styling
     if [ "$EUID" -eq 0 ]; then
         U_COLOR="$C_RED"
-        SYMBOL="# "
+        SYMBOL="#"
     else
         U_COLOR="$C_BLUE"
-        SYMBOL="$ "
+        SYMBOL="$"
     fi
-
-    # Window title update on pre-prompt execution
-    PROMPT_COMMAND='echo -ne "\033]0;${USER}: ${PWD}\007"'
 
     # Build PS1 string
     PS1="${C_GREEN}┌──${C_RESET}"
@@ -63,21 +61,23 @@ if [ -n "$ZSH_VERSION" ]; then
 
     # Window title update before each prompt
     precmd() {
-        print -Pn "\e]0;%n@%m: %~\a"
+        [ -t 1 ] && print -Pn "\e]0;%n@%m: %~\a"
     }
 
-    # Root / User symbol
+    # Root / User styling
     if [ "$EUID" -eq 0 ]; then
-        U_SYMBOL="%F{red}#%f "
+        U_COLOR="%F{red}"
+        U_SYMBOL="#"
     else
-        U_SYMBOL="%F{blue}➜%f "
+        U_COLOR="%F{blue}"
+        U_SYMBOL="➜"
     fi
 
     # Build PROMPT string using Zsh native prompt expansions
     PROMPT='%F{green}┌──%f'
     PROMPT+='${VIRTUAL_ENV:+(%B${VIRTUAL_ENV:t}%b) }'
-    PROMPT+='(%F{blue}%n@%m%F{green})-[%B%~%b]'
+    PROMPT+="(${U_COLOR}%n@%m%F{green})-[%B%~%b]"
     PROMPT+='%F{cyan}$(parse_git_branch)%f'
     PROMPT+=$'\n'
-    PROMPT+="%F{green}└─${U_SYMBOL} "
+    PROMPT+="%F{green}└─${U_COLOR}${U_SYMBOL}%f "
 fi

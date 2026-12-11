@@ -1,0 +1,8 @@
+{{ if eq .chezmoi.os "windows" -}}
+# profile.ps1 hash: {{ include "dot_config/powershell/profile.ps1" | sha256sum }}
+$ErrorActionPreference = 'Stop'
+
+$source = '{{ joinPath .chezmoi.sourceDir "dot_config" "powershell" "profile.ps1" | replace "'" "''" }}'
+New-Item -ItemType Directory -Path (Split-Path -Parent $PROFILE.CurrentUserCurrentHost) -Force | Out-Null
+Copy-Item -LiteralPath $source -Destination $PROFILE.CurrentUserCurrentHost -Force
+{{ end -}}

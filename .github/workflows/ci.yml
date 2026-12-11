@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install chezmoi
+        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$RUNNER_TEMP"
+      - name: Test Bash and Zsh profiles
+        run: |
+          bash tests/shell-profiles.sh bashrc
+          zsh tests/shell-profiles.sh zshrc
+      - name: Test PowerShell profile
+        run: pwsh -NoLogo -NoProfile -File tests/powershell-profile.ps1
+      - name: Verify chezmoi managed targets
+        run: |
+          managed=$("$RUNNER_TEMP/chezmoi" managed -S . --include=all)
+          printf '%s\n' "$managed" | grep -Fx '.agents/.skill-lock.json'
+          printf '%s\n' "$managed" | grep -Fx '.bash_profile'
+          printf '%s\n' "$managed" | grep -Fx '.terraformrc'
+          ! printf '%s\n' "$managed" | grep -Fx 'AppData/Roaming/terraform.rc'
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install chezmoi
+        run: choco install chezmoi --no-progress -y
+      - name: Test PowerShell 7 and Windows PowerShell profiles
+        shell: pwsh
+        run: |
+          pwsh -NoLogo -NoProfile -File tests/powershell-profile.ps1
+          powershell -NoLogo -NoProfile -File tests/powershell-profile.ps1
+      - name: Verify npmrc cache path without HOME
+        shell: pwsh
+        run: |
+          Remove-Item Env:HOME -ErrorAction SilentlyContinue
+          $env:NPM_CONFIG_USERCONFIG = "$PWD/dot_config/npm/npmrc"
+          $cache = (npm config get cache).Trim()
+          if ($cache -ne "$HOME\.cache\npm") {
+            throw "Unexpected npm cache path: $cache"
+          }
+      - name: Verify chezmoi managed targets
+        shell: pwsh
+        run: |
+          $managed = chezmoi managed -S . --include=all
+          if ('.agents/.skill-lock.json' -notin $managed) { throw 'Missing .agents/.skill-lock.json' }
+          if ('AppData/Roaming/terraform.rc' -notin $managed) { throw 'Missing AppData/Roaming/terraform.rc' }
+          if ('.terraformrc' -in $managed) { throw '.terraformrc should be ignored on Windows' }
