@@ -1,6 +1,3 @@
-# Dependencies
-node_modules/
-
 # Don't include archive files
 *.zip
 *.tar
@@ -10,6 +7,4 @@ node_modules/
 *.7z
 *.bz2
 *.xz
-*.tar.bz2
-*.tar.xz
 

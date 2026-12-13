@@ -26,6 +26,7 @@ jobs:
           managed=$("$RUNNER_TEMP/chezmoi" managed -S . --include=all)
           printf '%s\n' "$managed" | grep -Fx '.agents/.skill-lock.json'
           printf '%s\n' "$managed" | grep -Fx '.bash_profile'
+          printf '%s\n' "$managed" | grep -Fx '.config/powershell/profile.ps1'
           printf '%s\n' "$managed" | grep -Fx '.terraformrc'
           ! printf '%s\n' "$managed" | grep -Fx 'AppData/Roaming/terraform.rc'
 
@@ -54,5 +55,6 @@ jobs:
         run: |
           $managed = chezmoi managed -S . --include=all
           if ('.agents/.skill-lock.json' -notin $managed) { throw 'Missing .agents/.skill-lock.json' }
+          if ('.config/powershell/profile.ps1' -in $managed) { throw '.config/powershell/profile.ps1 should be ignored on Windows' }
           if ('AppData/Roaming/terraform.rc' -notin $managed) { throw 'Missing AppData/Roaming/terraform.rc' }
           if ('.terraformrc' -in $managed) { throw '.terraformrc should be ignored on Windows' }

@@ -1,5 +1,6 @@
 dot_bash_profile text eol=lf
 dot_bashrc text eol=lf
+dot_zshenv text eol=lf
 dot_zshrc text eol=lf
 dot_env text eol=lf
 dot_shell_prompt text eol=lf

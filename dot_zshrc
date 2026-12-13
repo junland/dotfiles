@@ -30,7 +30,11 @@ HISTFILE="$HOME/.zsh_history"
 setopt histignorealldups sharehistory
 
 # Setup completion system
-autoload -Uz compinit && compinit
+# shortcut: skips fpath rescan once cached, remove zcompdump after adding fpath completions
+_zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+mkdir -p "${_zcompdump%/*}" && autoload -Uz compinit
+if [ -s "$_zcompdump" ]; then compinit -C -d "$_zcompdump"; else compinit -d "$_zcompdump"; fi
+unset _zcompdump
 autoload -Uz bashcompinit && bashcompinit
 
 # Configure Zsh completion behavior, matching, menus, prompts, and process listing

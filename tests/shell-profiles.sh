@@ -28,6 +28,9 @@ test "$HOMEBREW_NO_ENV_HINTS" = 1
 test "$VIRTUAL_ENV_DISABLE_PROMPT" = 1
 if [ "$1" = bashrc ]; then
     test "$HISTFILESIZE" = 3000
+elif [ "$1" = zshrc ]; then
+    test -s "$XDG_CACHE_HOME/zsh/zcompdump"
+    test ! -e "$HOME/.zcompdump"
 fi
 command -v parse_git_branch >/dev/null
 command -v _mock_gh_loaded >/dev/null
@@ -64,5 +67,14 @@ if [ "$1" = bashrc ]; then
         test -z "${VIRTUAL_ENV_DISABLE_PROMPT:-}"
         ! complete -p aws >/dev/null 2>&1
     ' _ "$repo/dot_bashrc"
+elif [ "$1" = zshrc ]; then
+    cp "$repo/dot_zshenv" "$HOME/.zshenv"
+    cp "$repo/dot_zshrc" "$HOME/.zshrc"
+    rm -f "$XDG_CACHE_HOME/zsh/zcompdump"
+    zsh -i -c '
+        set -e
+        test -s "$XDG_CACHE_HOME/zsh/zcompdump"
+        test ! -e "$HOME/.zcompdump"
+    '
 fi
 printf '%s profile verified\n' "$1"

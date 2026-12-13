@@ -8,10 +8,11 @@ This repository is a [chezmoi](https://www.chezmoi.io/) source directory for Bas
 - `dot_bash_profile` -> `~/.bash_profile`
 - `dot_bashrc` -> `~/.bashrc`
 - `dot_config/npm/npmrc` -> `~/.config/npm/npmrc`
-- `dot_config/powershell/profile.ps1` -> `~/.config/powershell/profile.ps1` (PowerShell on Unix-like or Windows systems)
+- `dot_config/powershell/profile.ps1` -> `~/.config/powershell/profile.ps1` (PowerShell on Unix-like systems)
 - `dot_env` -> `~/.env`
 - `dot_shell_prompt` -> `~/.shell_prompt`
 - `dot_terraformrc.tmpl` -> `~/.terraformrc` (Terraform on Unix-like or Windows systems)
+- `dot_zshenv` -> `~/.zshenv`
 - `dot_zshrc` -> `~/.zshrc`
 
 On Windows, `run_onchange_after_powershell-profile.ps1.tmpl` copies the
