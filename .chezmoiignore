@@ -3,6 +3,7 @@ README.md
 LICENSE
 .gitignore
 .gitattributes
+Brewfile
 tests/
 {{ if eq .chezmoi.os "windows" -}}
 .config/powershell/

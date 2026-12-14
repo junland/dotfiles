@@ -36,4 +36,7 @@ source these shell-specific files.
 ```bash
 chezmoi init https://github.com/junland/dotfiles.git
 chezmoi apply
+brew bundle --file="$(chezmoi source-path)/Brewfile"
 ```
+
+The Brewfile installs Homebrew CLI tools used by the shell completion setup.
