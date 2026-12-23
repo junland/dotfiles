@@ -32,6 +32,7 @@ if ($env:XDG_CONFIG_HOME -ne "$HOME/.config") { throw "Unexpected XDG_CONFIG_HOM
 if ($env:XDG_CACHE_HOME -ne "$HOME/.cache") { throw "Unexpected XDG_CACHE_HOME: $env:XDG_CACHE_HOME" }
 if ($env:XDG_DATA_HOME -ne "$HOME/.local/share") { throw "Unexpected XDG_DATA_HOME: $env:XDG_DATA_HOME" }
 if ($env:NPM_CONFIG_USERCONFIG -ne "$HOME/.config/npm/npmrc") { throw "Unexpected NPM_CONFIG_USERCONFIG: $env:NPM_CONFIG_USERCONFIG" }
+if ($env:TF_PLUGIN_CACHE_DIR -ne "$HOME/.cache/terraform/plugin-cache") { throw "Unexpected TF_PLUGIN_CACHE_DIR: $env:TF_PLUGIN_CACHE_DIR" }
 if ($env:HOMEBREW_NO_ENV_HINTS -ne '1') { throw "Unexpected HOMEBREW_NO_ENV_HINTS: $env:HOMEBREW_NO_ENV_HINTS" }
 
 $expectedPrefix = "$env:CARGO_HOME/bin$sep$env:GOPATH/bin$sep$HOME/.local/bin$sep"

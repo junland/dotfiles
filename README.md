@@ -4,14 +4,13 @@ This repository is a [chezmoi](https://www.chezmoi.io/) source directory for Bas
 
 ## Managed files
 
-- `dot_agents/dot_skill-lock.json` -> `~/.agents/.skill-lock.json`
 - `dot_bash_profile` -> `~/.bash_profile`
 - `dot_bashrc` -> `~/.bashrc`
-- `dot_config/npm/npmrc` -> `~/.config/npm/npmrc`
+- `dot_config/npm/create_private_npmrc` -> `~/.config/npm/npmrc` (created once, then left alone because npm stores login tokens there)
 - `dot_config/powershell/profile.ps1` -> `~/.config/powershell/profile.ps1` (PowerShell on Unix-like systems)
 - `dot_env` -> `~/.env`
 - `dot_shell_prompt` -> `~/.shell_prompt`
-- `dot_terraformrc.tmpl` -> `~/.terraformrc` (Terraform on Unix-like or Windows systems)
+- `dot_terraformrc` -> `~/.terraformrc` (Terraform on Unix-like systems; the PowerShell profile sets the same options on Windows)
 - `dot_zshenv` -> `~/.zshenv`
 - `dot_zshrc` -> `~/.zshrc`
 

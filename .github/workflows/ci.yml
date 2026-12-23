@@ -24,11 +24,9 @@ jobs:
       - name: Verify chezmoi managed targets
         run: |
           managed=$("$RUNNER_TEMP/chezmoi" managed -S . --include=all)
-          printf '%s\n' "$managed" | grep -Fx '.agents/.skill-lock.json'
           printf '%s\n' "$managed" | grep -Fx '.bash_profile'
           printf '%s\n' "$managed" | grep -Fx '.config/powershell/profile.ps1'
           printf '%s\n' "$managed" | grep -Fx '.terraformrc'
-          ! printf '%s\n' "$managed" | grep -Fx 'AppData/Roaming/terraform.rc'
 
   windows:
     runs-on: windows-latest
@@ -40,12 +38,13 @@ jobs:
         shell: pwsh
         run: |
           pwsh -NoLogo -NoProfile -File tests/powershell-profile.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           powershell -NoLogo -NoProfile -File tests/powershell-profile.ps1
       - name: Verify npmrc cache path without HOME
         shell: pwsh
         run: |
           Remove-Item Env:HOME -ErrorAction SilentlyContinue
-          $env:NPM_CONFIG_USERCONFIG = "$PWD/dot_config/npm/npmrc"
+          $env:NPM_CONFIG_USERCONFIG = "$PWD/dot_config/npm/create_private_npmrc"
           $cache = (npm config get cache).Trim()
           if ($cache -ne "$HOME\.cache\npm") {
             throw "Unexpected npm cache path: $cache"
@@ -54,7 +53,5 @@ jobs:
         shell: pwsh
         run: |
           $managed = chezmoi managed -S . --include=all
-          if ('.agents/.skill-lock.json' -notin $managed) { throw 'Missing .agents/.skill-lock.json' }
           if ('.config/powershell/profile.ps1' -in $managed) { throw '.config/powershell/profile.ps1 should be ignored on Windows' }
-          if ('AppData/Roaming/terraform.rc' -notin $managed) { throw 'Missing AppData/Roaming/terraform.rc' }
           if ('.terraformrc' -in $managed) { throw '.terraformrc should be ignored on Windows' }

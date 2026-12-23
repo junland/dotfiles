@@ -1,7 +1,9 @@
 # Managed by chezmoi
 
 _prepend_path() {
-    case ":$PATH:" in *":$1:"*) ;; *) PATH="$1:$PATH" ;; esac
+    local rest=":$PATH:"
+    rest="${rest//":$1:"/:}"
+    PATH="$1${rest%:}"
 }
 
 # Local binaries

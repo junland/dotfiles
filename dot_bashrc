@@ -6,7 +6,7 @@ if [ -f /etc/bashrc ]; then
 fi
 
 # Eval for Linux Homebrew before user PATH so ~/.local/bin, Cargo, and Go win
-if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+if [[ ":$PATH:" != *":/home/linuxbrew/.linuxbrew/bin:"* && -f /home/linuxbrew/.linuxbrew/bin/brew ]]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 fi
 
@@ -34,12 +34,18 @@ HISTSIZE=3000
 HISTFILESIZE=3000
 HISTFILE="$HOME/.bash_history"
 
+# Load the helper functions that generated completions call
+if [ -z "${BASH_COMPLETION_VERSINFO:-}" ] && [ -f /usr/share/bash-completion/bash_completion ]; then
+    source /usr/share/bash-completion/bash_completion
+fi
+
 # Setup program completion (cached under XDG_CACHE_HOME, refreshed when binary updates)
+# Compares ctime because package managers keep the build date as mtime
 _source_completion() {
     local name="$1" bin cache="${XDG_CACHE_HOME:-$HOME/.cache}/completions/$1.bash"
     bin=$(type -P "$name") || return 0
     shift
-    if [ ! -s "$cache" ] || [ "$bin" -nt "$cache" ]; then
+    if [ ! -s "$cache" ] || [ -n "$(find -L "$bin" -cnewer "$cache")" ]; then
         mkdir -p "${cache%/*}" && "$bin" "$@" > "$cache" || { rm -f "$cache"; return 0; }
     fi
     source "$cache"

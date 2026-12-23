@@ -1,0 +1,7 @@
+# Managed by chezmoi
+
+# Cache directory for npm
+cache=~/.cache/npm
+
+# Disable funding message
+fund=false

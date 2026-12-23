@@ -27,6 +27,10 @@ $env:XDG_DATA_HOME = "$HOME/.local/share"
 # Node.js configuration
 $env:NPM_CONFIG_USERCONFIG = "$HOME/.config/npm/npmrc"
 
+# Terraform configuration
+$env:TF_PLUGIN_CACHE_DIR = "$HOME/.cache/terraform/plugin-cache"
+$env:CHECKPOINT_DISABLE = '1'
+
 # Homebrew configuration
 $env:HOMEBREW_NO_ENV_HINTS = '1'
 

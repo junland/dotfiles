@@ -7,4 +7,5 @@ Brewfile
 tests/
 {{ if eq .chezmoi.os "windows" -}}
 .config/powershell/
+.terraformrc
 {{ end -}}
