@@ -32,7 +32,6 @@ cask "font-iosevka-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "git-credential-manager"
 cask "terraform-linters/tap/tflint", trusted: true
-cask "tflint"
 uv "ansible-dev-tools"
 uv "ansible-lint"
 uv "ghpdf"
