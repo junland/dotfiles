@@ -13,7 +13,7 @@ cp "$repo/dot_shell_prompt" "$HOME/.shell_prompt"
 printf '#!/bin/sh\nexit 0\n' > "$HOME/.local/bin/aws_completer"
 printf '#!/bin/sh\necho x >> "%s/gh-runs"\necho "_mock_gh_loaded() { :; }"\n' "$testDir" > "$HOME/.local/bin/gh"
 chmod +x "$HOME/.local/bin/aws_completer" "$HOME/.local/bin/gh"
-export PATH="$HOME/.local/bin:/usr/bin:/bin"
+export PATH="/usr/bin:$HOME/.local/bin:/bin"
 
 source "$repo/dot_$1"
 firstPath="$PATH"
@@ -28,6 +28,9 @@ test "$HOMEBREW_NO_ENV_HINTS" = 1
 test "$VIRTUAL_ENV_DISABLE_PROMPT" = 1
 if [ "$1" = bashrc ]; then
     test "$HISTFILESIZE" = 3000
+    if [ -f /usr/share/bash-completion/bash_completion ]; then
+        declare -F _get_comp_words_by_ref >/dev/null
+    fi
 elif [ "$1" = zshrc ]; then
     test -s "$XDG_CACHE_HOME/zsh/zcompdump"
     test ! -e "$HOME/.zcompdump"
