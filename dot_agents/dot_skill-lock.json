@@ -99,6 +99,16 @@
       "sourceUrl": "https://github.com/DietrichGebert/ponytail.git",
       "updatedAt": "2026-11-08T20:02:42.373Z"
     },
+    "ponytail-task-to-pr": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "installedAt": "2026-12-28T22:30:07.074Z",
+      "skillFolderHash": "3732319833221b767c77457ac3eaa80b8705013f",
+      "skillPath": "skills/ponytail-task-to-pr/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DietrichGebert/ponytail.git",
+      "updatedAt": "2026-12-28T22:30:07.074Z"
+    },
     "stop-slop": {
       "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
       "installedAt": "2026-11-27T17:42:41.565Z",
